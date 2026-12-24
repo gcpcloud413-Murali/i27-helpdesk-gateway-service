@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: i27-helpdesk-gateway
+  namespace: ${NAMESPACE}
+  labels:
+    app: i27-helpdesk-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: i27-helpdesk-gateway
+  template:
+    metadata:
+      labels:
+        app: i27-helpdesk-gateway
+    spec:
+      containers:
+        - name: i27-helpdesk-gateway
+          image: ${IMAGE_REPO}:${IMAGE_TAG}
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "200m"

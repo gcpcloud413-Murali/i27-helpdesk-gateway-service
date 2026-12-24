@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: i27-helpdesk-gateway-config
+  namespace: ${NAMESPACE}
+data:
+  SERVER_PORT: "8080"
+  UI_ORIGIN: "34.150.205.108:3000"
+  AUTH_SERVICE_URL: "34.150.205.108:801"
+
