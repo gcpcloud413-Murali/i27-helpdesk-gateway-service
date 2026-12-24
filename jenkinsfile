@@ -13,7 +13,7 @@ def DeploytoEnv(String namespace, String label){
 def GKEAuth(String ClusterName, String Zone, String ProjectId){
 
     sh """
-             echo "******** AUTHs ********"
+             echo "******** AUTHs *********"
 
             gcloud container clusters get-credentials ${ClusterName} --region ${Zone} --project ${ProjectId}
 
